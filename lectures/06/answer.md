@@ -4,11 +4,11 @@
 
 <!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 1 のツールの名前：
-- STEP 2 の [tool call]：
-- STEP 3 の [tool call]：
-- STEP 4 の [tool call]：
-- 気づき・疑問：
+- STEP 1 のツールの名前：glossary_search_glossary
+- STEP 2 の [tool call]：`glossary_search_glossary({'query': '3レベル'})`
+- STEP 3 の [tool call]：`fetch_fetch({'url': 'https://modelcontextprotocol.io/'})`（このあと `glossary_search_glossary({'query': 'MCP'})` も呼ばれた）
+- STEP 4 の [tool call]：`aws_aws___search_documentation({'search_phrase': 'Amazon S3 バージョニング 概要'})`、続けて `aws_aws___search_documentation({'search_phrase': 'Using versioning S3 developer guide overview'})`
+- 気づき・疑問：aws を足すとツールが一気に5個増え、合計7個になった。STEP 3 は URL の要約なのに用語集も引いていて、関係しそうなツールは使える分だけ使うように見えた。STEP 4 は日本語で1回検索したあと、英語で検索し直していた。fetch と aws を足すと入力が約1万トークンに増えた（STEP 2 は715）。
 
 ## 宿題
 
