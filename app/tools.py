@@ -134,9 +134,14 @@ def make_quiz(lecture: int) -> str:
 
     「第2回の確認問題を出して」のように、問題やクイズを求められたときに使う。
     """
-    terms = [e for e in load_glossary() if e["lecture"] == lecture]
+    glossary = load_glossary()
+    terms = [e for e in glossary if e["lecture"] == lecture]
     if not terms:
-        return f"第{lecture}回の用語は用語集にありません。"
+        available = sorted({e["lecture"] for e in glossary})
+        return (
+            f"第{lecture}回の用語は用語集にないので、クイズを作れません。"
+            f"クイズを作れる回: {', '.join(f'第{n}回' for n in available)}"
+        )
     e = random.choice(terms)
     return json.dumps(
         {"question": f"「{e['term']}」の意味は？", "answer": e["definition"]},
